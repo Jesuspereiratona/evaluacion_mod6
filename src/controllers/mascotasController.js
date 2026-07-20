@@ -3,6 +3,13 @@
 
 const { getAllMascotas, createMascota, deleteMascotaByName, deleteMascotasByRut } = require('../models/mascotaModel');
 
+const errorResponse = (message, field) => ({
+  error: {
+    message,
+    field
+  }
+});
+
 // GET /api/mascotas
 function listMascotas(req, res) {
   // TODO: manejar parámetros `nombre` y `rut` aquí
@@ -13,7 +20,7 @@ function listMascotas(req, res) {
 
   if (nombre) {
     const mascota = mascotas.find((m) => m.nombre.toLowerCase() === nombre.toLowerCase());
-    if (!mascota) return res.status(404).json({ error: 'Mascota no encontrada' });
+    if (!mascota) return res.status(404).json(errorResponse('Mascota no encontrada', 'nombre'));
     return res.json(mascota);
   }
 
@@ -28,7 +35,9 @@ function listMascotas(req, res) {
 // POST /api/mascotas
 function addMascota(req, res) {
   const { nombre, rut } = req.body;
-  if (!nombre || !rut) return res.status(400).json({ error: 'Nombre y rut son obligatorios' });
+  if (!nombre || !rut) {
+    return res.status(400).json(errorResponse('Nombre y rut son obligatorios', 'nombre|rut'));
+  }
 
   // TODO: Validaciones más robustas (formato RUT, duplicados, etc.)
   const nueva = createMascota(nombre, rut);
@@ -47,7 +56,7 @@ function removeMascota(req, res) {
     const eliminado = deleteMascotasByRut(rut);
     return res.json({ eliminado });
   }
-  return res.status(400).json({ error: 'Debe indicar nombre o rut' });
+  return res.status(400).json(errorResponse('Debe indicar nombre o rut', 'nombre|rut'));
 }
 
 module.exports = {
