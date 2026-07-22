@@ -34,14 +34,18 @@ function listMascotas(req, res) {
 
 // POST /api/mascotas
 function addMascota(req, res) {
-  const { nombre, rut } = req.body;
-  if (!nombre || !rut) {
-    return res.status(400).json(errorResponse('Nombre y rut son obligatorios', 'nombre|rut'));
-  }
+  const { nombre, rut } = req.body
+  if (!nombre?.trim() || !rut?.trim())
+    return res.status(400).json(errorResponse('Nombre y rut son obligatorios', 'nombre|rut'))
 
-  // TODO: Validaciones más robustas (formato RUT, duplicados, etc.)
-  const nueva = createMascota(nombre, rut);
-  return res.status(201).json(nueva);
+  if (!/^\d{1,2}\.\d{3}\.\d{3}-[\dkK]$/.test(rut))
+    return res.status(400).json(errorResponse('RUT inválido. Ej: 12.345.678-9', 'rut'))
+
+  const duplicado = getAllMascotas().some(m => m.nombre.toLowerCase() === nombre.toLowerCase() && m.rut === rut)
+  if (duplicado)
+    return res.status(400).json(errorResponse('Mascota ya registrada', 'nombre|rut'))
+
+  return res.status(201).json(createMascota(nombre.trim(), rut.trim()))
 }
 
 // DELETE /api/mascotas?nombre=...
