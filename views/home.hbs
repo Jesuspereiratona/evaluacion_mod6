@@ -1,4 +1,4 @@
-<h1>Registro Civil de Mascotas</h1>
+<h1>Registro Civil de Mascotas 🐾</h1>
 
 {{#if error}}
   <div class="alert">{{error}}</div>
@@ -7,15 +7,34 @@
 <section class="panel">
   <h2>Agregar mascota</h2>
   <form id="mascota-form">
-    <input type="text" id="nombre" name="nombre" placeholder="Nombre de la mascota" required />
-    <input type="text" id="rut" name="rut" placeholder="RUT del dueño" required />
+    <input type="text" id="nombre" placeholder="Nombre de la mascota" required />
+    <input type="text" id="rut" placeholder="RUT del dueño" required />
     <button type="submit">Guardar</button>
   </form>
   <div id="form-message"></div>
 </section>
 
 <section class="panel">
+  <h2>Buscar mascota</h2>
+  <input type="text" id="buscar-nombre" placeholder="Buscar por nombre" />
+  <button onclick="buscarPorNombre()">Buscar por nombre</button>
+  <input type="text" id="buscar-rut" placeholder="Buscar por RUT" />
+  <button onclick="buscarPorRut()">Buscar por RUT</button>
+  <div id="resultado-busqueda"></div>
+</section>
+
+<section class="panel">
+  <h2>Eliminar mascota</h2>
+  <input type="text" id="eliminar-nombre" placeholder="Nombre a eliminar" />
+  <button onclick="eliminarPorNombre()">Eliminar por nombre</button>
+  <input type="text" id="eliminar-rut" placeholder="RUT a eliminar" />
+  <button onclick="eliminarPorRut()">Eliminar por RUT</button>
+  <div id="resultado-eliminacion"></div>
+</section>
+
+<section class="panel">
   <h2>Mascotas registradas</h2>
+  <button onclick="cargarTodas()">Cargar todas</button>
   <ul id="lista-mascotas">
     {{#each mascotas}}
       <li>{{this.nombre}} - {{this.rut}}</li>
